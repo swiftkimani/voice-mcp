@@ -1,5 +1,5 @@
 # CONTEXT — voice-mcp
-_Last updated: 2026-10-04 14:10_
+_Last updated: 2026-10-04 14:40_
 
 ## Current goal
 A single Rust binary that gives any MCP client voice input, voice output and
@@ -15,15 +15,21 @@ desktop control, light enough for an 8 GB laptop, installable in one line.
 | Keystrokes + frontmost guard | ✅ done | enigo + active-win-pos-rs |
 | Model download: parallel, resumable, sha256-verified | ✅ done | 8 range requests, HF tree API for the hash |
 | CLI: setup, listen, say, transcribe, doctor, config | ✅ done | |
-| install.sh (prebuilt or cargo install) | ✅ done | untested on Linux/Windows |
+| install.sh (prebuilt or cargo install) | ✅ done | untested on Linux/Windows; no release tag yet so it falls back to cargo |
 | CI + release workflows | 🟡 written | not yet run on GitHub |
 | Global hotkey mode (push-to-talk inside the daemon) | ⬜ | see Next |
 
 ## Done (most recent first)
 - 2026-10-04 first version: all modules, docs, ADRs, installer, workflows
 
-## In progress
-- Verifying the macOS build and running `doctor`, `listen`, and a stdio MCP handshake.
+## Verified on macOS (M1 Air, 8 GB)
+- `cargo test` 9/9, clippy clean, fmt clean.
+- stdio handshake: initialize, tools/list (7 tools), tools/call status.
+- `doctor`: model ok, mic ok, speech ok, frontmost app detected.
+- `transcribe` on a synthesized clip: small.en 1.3 s (660 MB peak), tiny.en 1.2 s; text exact.
+- `setup --model tiny.en`: 8 parallel chunks, one chunk retried after a dropped connection, sha256 verified.
+- `serve` idle: 6.4 MB RSS, 0% CPU. Binary 7.3 MB.
+- Not yet verified: a live `listen` through the mic from an MCP client; Linux and Windows builds.
 
 ## Next (ordered)
 1. Tag v0.1.0 so the release workflow publishes prebuilt binaries; confirm install.sh finds them.

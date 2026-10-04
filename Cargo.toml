@@ -1,0 +1,39 @@
+[package]
+name = "voice-mcp"
+version = "0.1.0"
+edition = "2024"
+description = "Voice in and out for any MCP client: offline speech-to-text, OS text-to-speech, keystrokes"
+license = "MIT"
+repository = "https://github.com/swiftkimani/voice-mcp"
+
+[dependencies]
+active-win-pos-rs = "0.11"
+anyhow = "1.0.104"
+clap = { version = "4.6.7", features = ["derive"] }
+cpal = "0.18"
+dirs = "7.0.0"
+enigo = "0.6"
+futures-util = "0.3.34"
+hound = "3.5.1"
+indicatif = "0.18"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+rmcp = { version = "3.5.0", features = ["server", "transport-io", "macros", "schemars"] }
+schemars = "1.2.2"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"
+sha2 = "0.11.0"
+sysinfo = "0.39"
+thiserror = "2.0.21"
+tokio = { version = "1.53.2", features = ["rt-multi-thread", "macros", "sync", "time", "process", "fs", "io-util"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+whisper-rs = "0.16"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+whisper-rs = { version = "0.16", features = ["metal"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

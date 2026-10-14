@@ -121,6 +121,10 @@ On macOS the build enables Metal for whisper automatically. If cmake fails with 
 
 [hyper-voice](https://github.com/swiftkimani/hyper-voice) is the macOS push-to-talk layer for the Hyper terminal (hold a key, speak, it acts). voice-mcp is the cross-platform engine any agent can call. They share the same plan-step vocabulary, so phrases and prompts carry over.
 
+## Hire me
+
+I build MCP servers and voice interfaces to order: [Fiverr](https://www.fiverr.com/bernard_kim/build-an-mcp-server-so-claude-or-chatgpt-can-use-your-app-database-or-api) · [Upwork](https://www.upwork.com/freelancers/benardkimani2).
+
 ## Licence
 
 MIT. See `LICENSE`.

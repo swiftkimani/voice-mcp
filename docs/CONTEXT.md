@@ -1,5 +1,5 @@
 # CONTEXT — voice-mcp
-_Last updated: 2026-10-04 14:40_
+_Last updated: 2026-12-19_
 
 ## Current goal
 A single Rust binary that gives any MCP client voice input, voice output and
@@ -20,6 +20,7 @@ desktop control, light enough for an 8 GB laptop, installable in one line.
 | Global hotkey mode (push-to-talk inside the daemon) | ⬜ | see Next |
 
 ## Done (most recent first)
+- 2026-12-19 `VOICE_MCP_LANGUAGE` (en default, a code like `sw`, or `auto`); non-English picks a multilingual model; `doctor` shows the language. Not yet tried on real Swahili speech.
 - 2026-10-04 first version: all modules, docs, ADRs, installer, workflows
 
 ## Verified on macOS (M1 Air, 8 GB)
@@ -36,7 +37,6 @@ desktop control, light enough for an 8 GB laptop, installable in one line.
 2. Run CI on Linux and Windows; fix platform-specific build deps.
 3. Optional push-to-talk: a `--hotkey` flag that records on a key hold and sends the text to the
    client via an MCP notification or a `wait_for_phrase` tool.
-4. Language option (`VOICE_MCP_LANGUAGE`); multilingual models.
 
 ## Decisions (link ADRs)
 - ADR-0001 One Rust binary, MCP over stdio; the client's model plans, the binary acts.

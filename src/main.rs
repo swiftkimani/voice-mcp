@@ -145,6 +145,14 @@ fn doctor() -> Result<()> {
         }
     );
     println!(
+        "language        {}",
+        match config::language() {
+            Ok(Some(code)) => code,
+            Ok(None) => "auto-detect".to_string(),
+            Err(e) => e.to_string(),
+        }
+    );
+    println!(
         "speech output   {}",
         if tts::available() {
             "ok"

@@ -104,7 +104,7 @@ voice-mcp doctor        # model, mic, speech, permissions
 voice-mcp config        # JSON for your MCP client
 ```
 
-Everything heard and done is appended to `~/.voice-mcp/history.log`; the last recording is at `~/.voice-mcp/last.wav`. `VOICE_MCP_MODEL=base.en` picks a model at runtime. Uninstall with `rm -rf ~/.voice-mcp`.
+Everything heard and done is appended to `~/.voice-mcp/history.log`; the last recording is at `~/.voice-mcp/last.wav`. `VOICE_MCP_MODEL=base.en` picks a model at runtime. `VOICE_MCP_LANGUAGE` sets the spoken language: `en` by default, a code such as `sw` for Swahili, or `auto` to let whisper detect it. Other languages need a multilingual model (`voice-mcp setup --model small`; names without `.en`), and one is picked automatically when the language is not English. Uninstall with `rm -rf ~/.voice-mcp`.
 
 ## Build from source
 
@@ -120,6 +120,10 @@ On macOS the build enables Metal for whisper automatically. If cmake fails with 
 ## Relationship to hyper-voice
 
 [hyper-voice](https://github.com/swiftkimani/hyper-voice) is the macOS push-to-talk layer for the Hyper terminal (hold a key, speak, it acts). voice-mcp is the cross-platform engine any agent can call. They share the same plan-step vocabulary, so phrases and prompts carry over.
+
+## Hire me
+
+I build MCP servers and voice interfaces to order: [Fiverr](https://www.fiverr.com/bernard_kim/build-an-mcp-server-so-claude-or-chatgpt-can-use-your-app-database-or-api) · [Upwork](https://www.upwork.com/freelancers/benardkimani2).
 
 ## Licence
 

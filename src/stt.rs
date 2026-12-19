@@ -15,15 +15,22 @@ pub enum SttError {
     },
     #[error("transcription failed: {0}")]
     Run(whisper_rs::WhisperError),
+    #[error(transparent)]
+    Language(#[from] crate::config::InvalidLanguage),
 }
 
 pub struct Stt {
     ctx: WhisperContext,
     threads: i32,
+    /// Whisper language code; `None` lets whisper detect it.
+    language: Option<String>,
 }
 
 impl Stt {
+    /// Load the model at `path`, reading the spoken language from
+    /// `VOICE_MCP_LANGUAGE` (see `config::language`).
     pub fn load(path: &Path) -> Result<Self, SttError> {
+        let language = crate::config::language()?;
         let ctx = WhisperContext::new_with_params(path, WhisperContextParameters::default())
             .map_err(|source| SttError::Load {
                 path: path.display().to_string(),
@@ -33,7 +40,11 @@ impl Stt {
             .map(|n| n.get())
             .unwrap_or(4)
             .min(8) as i32;
-        Ok(Self { ctx, threads })
+        Ok(Self {
+            ctx,
+            threads,
+            language,
+        })
     }
 
     /// Transcribe 16 kHz mono samples. Returns trimmed text, empty for silence.
@@ -43,7 +54,7 @@ impl Stt {
         }
         let mut state = self.ctx.create_state().map_err(SttError::Run)?;
         let mut params = FullParams::new(SamplingStrategy::Greedy { best_of: 1 });
-        params.set_language(Some("en"));
+        params.set_language(Some(self.language.as_deref().unwrap_or("auto")));
         params.set_n_threads(self.threads);
         params.set_translate(false);
         params.set_no_context(true);
